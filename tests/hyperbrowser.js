@@ -1,8 +1,6 @@
 import dotenv from "dotenv";
 import chalk from "chalk";
 import HyperAgent from "@hyperbrowser/agent";
-import { existsSync } from "fs";
-import { rm } from "fs/promises";
 
 dotenv.config();
 
@@ -31,7 +29,7 @@ const CONFIG = {
         height: 1080,
       },
       region: "us-east",
-      proxyCountry: "GB",
+      proxyCountry: "US",
       useUltraStealth: true,
       useProxy: true,
       solveCaptchas: true,
@@ -91,25 +89,11 @@ const logger = {
   },
 };
 
-async function cleanupTempDir(dirPath) {
-  try {
-    if (existsSync(dirPath)) {
-      await rm(dirPath, { recursive: true, force: true });
-      logger.info(`Cleaned up temp directory: ${dirPath}`);
-    }
-  } catch (error) {
-    logger.error(`Failed to cleanup temp directory: ${error.message}`);
-  }
-}
-
 // ===== Main Function =====
 async function runHyperBrowserTest(
   taskType = "helpSupport",
   site = "dream11.com"
 ) {
-  let context;
-  let tempUserDataDir;
-
   try {
     logger.info("Initializing HyperAgent...");
 
@@ -149,18 +133,6 @@ async function runHyperBrowserTest(
     throw error;
   } finally {
     // Cleanup
-    if (context) {
-      try {
-        await context.close();
-        logger.info("Browser context closed");
-      } catch (error) {
-        logger.error(`Failed to close context: ${error.message}`);
-      }
-    }
-
-    if (tempUserDataDir) {
-      await cleanupTempDir(tempUserDataDir);
-    }
   }
 }
 
@@ -168,7 +140,7 @@ async function runHyperBrowserTest(
 (async () => {
   try {
     // Example 1: Help & Support flow for dream11
-    await runHyperBrowserTest("registration", "boylesports.com");
+    await runHyperBrowserTest("registration", "betonline.ag");
 
     // Example 2: Registration flow (uncomment to use)
     // await runHyperBrowserTest("registration", "bluffbet.com");
